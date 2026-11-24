@@ -57,7 +57,7 @@ export const headerCta = { label: 'Visit us', href: 'book-a-visit.html' }
 // the footer's former "Portals" column which these pages now also absorb.
 export const headerUtilityLinks: { label: string; href: string }[] = [
   { label: 'Contact', href: 'contact.html' },
-  { label: 'Parents', href: 'parents.html' },
+  { label: 'Parent Hub', href: 'parents.html' },
   { label: 'Pupils', href: 'pupils.html' },
   { label: 'Staff', href: 'staff.html' },
 ]
@@ -93,7 +93,7 @@ export const primaryNav: NavItem[] = [
     children: [
       { label: '7+ Prep overview', href: 'prep.html', description: 'The first steps into Bancroft’s, for ages 7 to 11.' },
       { label: 'Why Bancroft’s Prep', href: 'prep-why.html', description: 'What makes the Prep years distinctive.' },
-      { label: 'Prep School Life', href: 'prep-life.html', description: 'What a day at the Prep looks and feels like.' },
+      { label: 'Prep Parents & Community', href: 'prep-life.html', description: 'What a day at the Prep looks and feels like.' },
       { label: 'Academic Life', href: 'prep-academic-life.html', description: 'What Prep pupils learn in the classroom, from Year 3 onwards.' },
       { label: 'Beyond the Classroom', href: 'prep-beyond-the-classroom.html', description: 'Sport, music, drama and clubs outside lessons.' },
       { label: 'Pastoral Care', href: 'prep-pastoral-care.html', description: 'The House system and how every pupil is known and supported.' },
@@ -106,7 +106,7 @@ export const primaryNav: NavItem[] = [
     children: [
       { label: '11+ Senior overview', href: 'senior.html', description: 'Academic life, pastoral care and results for ages 11 to 16.' },
       { label: 'Why Bancroft’s', href: 'senior-why.html', description: 'What makes the Senior School distinctive.' },
-      { label: 'Senior School Life', href: 'senior-life.html', description: 'What a day in the Senior School looks and feels like.' },
+      { label: 'Senior Parents & Community', href: 'senior-life.html', description: 'What a day in the Senior School looks and feels like.' },
       { label: 'Academic Life', href: 'senior-academic-life.html', description: 'Subjects studied from Year 7 through to GCSE.' },
       { label: 'Beyond the Classroom', href: 'senior-beyond-the-classroom.html', description: 'Sport, music, drama and 250+ clubs and societies.' },
       { label: 'Pastoral Care', href: 'senior-pastoral-care.html', description: 'The House system and how every pupil is known and supported.' },
@@ -129,9 +129,9 @@ export const primaryNav: NavItem[] = [
     ],
   },
   {
-    slug: 'school-life', label: 'School Life', href: 'school-life.html',
+    slug: 'school-life', label: 'Parents & Community', href: 'school-life.html',
     children: [
-      { label: 'School Life overview', href: 'school-life.html', description: 'Day-to-day life at Bancroft’s, for current families.' },
+      { label: 'Parents & Community overview', href: 'school-life.html', description: 'Day-to-day life at Bancroft’s, for current families.' },
       { label: 'Community & Partnerships', href: 'school-life-community.html', description: 'Parents, alumni and the wider Bancroft’s network.' },
       { label: 'Term Dates', href: 'term-dates.html', description: 'Term starts, half terms and holidays for the year.' },
       { label: 'Weekly Menu', href: 'weekly-menu.html', description: 'What’s on the menu in the dining hall this week.' },
@@ -178,7 +178,7 @@ export const primaryNav: NavItem[] = [
 // ---------------------------------------------------------------------------
 // Footer columns — two themes (footer.ts's own layout can take any number of columns; this pass
 // drops to two, down from three). Old Bancroftians is deliberately not here any more (it's a
-// child page of Community & Partnerships instead, reached from School Life - client request). Portals used
+// child page of Community & Partnerships instead, reached from Parents & Community - client request). Portals used
 // to be a third column of external parent/pupil/staff systems; those are now real internal pages
 // reached from the header's quick links instead (see headerUtilityLinks), not duplicated here.
 // Our Family of Schools and Foundation are each a built internal page now too (see
@@ -313,8 +313,8 @@ export const pages: Record<string, Page> = {
       },
       {
         component: 'wf-promo', props: {
-          heading: 'Already part of Bancroft’s?', body: 'Term dates, the weekly menu and everything else current families need is in School Life.',
-          ctaLabel: 'Go to School Life', ctaHref: 'school-life.html', ctaId: 'cta-home-school-life-promo', mediaLabel: 'Pupils in the dining hall',
+          heading: 'Already part of Bancroft’s?', body: 'Term dates, the weekly menu and everything else current families need is in Parents & Community.',
+          ctaLabel: 'Go to Parents & Community', ctaHref: 'school-life.html', ctaId: 'cta-home-school-life-promo', mediaLabel: 'Pupils in the dining hall',
         },
       },
     ],
@@ -1180,7 +1180,7 @@ export const pages: Record<string, Page> = {
       { component: 'wf-text', props: { align: 'center', body: ['Bancroft’s Prep gives children a confident, joyful start, small enough that every child is known, ambitious enough to prepare them well for the Senior School.', 'Part of the Bancroft’s Family of Schools.'] } },
       { component: 'wf-text-media', props: { heading: 'Welcome from the Head of Prep', side: 'left', mediaLabel: 'Mr Layburn, Head of Prep', body: ['Mr Layburn, Head of Prep, describes Bancroft’s Prep as a happy school where bright, curious children can reach their full potential.', 'Because Prep pupils have a guaranteed transfer to the Senior School, the curriculum stays rich and varied for all four years, rather than narrowing towards an entrance test.'] } },
       { component: 'wf-text-media', props: { heading: 'Why Bancroft’s Prep', side: 'right', mediaLabel: 'Prep pupils reading together', body: ['What makes the Prep years distinctive.'], ctaLabel: 'Read why families choose us', ctaHref: 'prep-why.html' } },
-      { component: 'wf-text-media', props: { heading: 'Prep School Life', side: 'left', mediaLabel: 'Prep pupils in the playground', body: ['What a day at the Prep looks and feels like.'], ctaLabel: 'See a day at the Prep', ctaHref: 'prep-life.html' } },
+      { component: 'wf-text-media', props: { heading: 'Prep Parents & Community', side: 'left', mediaLabel: 'Prep pupils in the playground', body: ['What a day at the Prep looks and feels like.'], ctaLabel: 'See a day at the Prep', ctaHref: 'prep-life.html' } },
       { component: 'wf-text-media', props: { heading: 'Academic Life', side: 'right', mediaLabel: 'Prep pupils in a science lesson', body: ['What Prep pupils learn in the classroom.'], ctaLabel: 'See Academic Life', ctaHref: 'prep-academic-life.html' } },
       { component: 'wf-text-media', props: { heading: 'Beyond the Classroom', side: 'left', mediaLabel: 'Prep pupils at a co-curricular club', body: ['Sport, music, drama and clubs, from Forest School to coding and chess.'], ctaLabel: 'Explore Beyond the Classroom', ctaHref: 'prep-beyond-the-classroom.html' } },
       { component: 'wf-text-media', props: { heading: 'Pastoral Care', side: 'right', mediaLabel: 'Teacher with a small group of pupils', body: ['Settling in and being known as an individual, from day one.'], ctaLabel: 'Read about pastoral care', ctaHref: 'prep-pastoral-care.html' } },
@@ -1305,8 +1305,8 @@ export const pages: Record<string, Page> = {
     hero: {
       component: 'wf-standard-hero',
       props: {
-        eyebrow: '7+ Prep', heading: 'Prep School Life', body: 'What a day at Bancroft’s Prep looks and feels like, from the first bell to home time.',
-        mediaLabel: 'Prep pupils arriving at school', breadcrumb: bc({ label: '7+ Prep', href: 'prep.html' }, { label: 'Prep School Life', href: 'prep-life.html' }),
+        eyebrow: '7+ Prep', heading: 'Prep Parents & Community', body: 'What a day at Bancroft’s Prep looks and feels like, from the first bell to home time.',
+        mediaLabel: 'Prep pupils arriving at school', breadcrumb: bc({ label: '7+ Prep', href: 'prep.html' }, { label: 'Prep Parents & Community', href: 'prep-life.html' }),
       },
     },
     blocks: [
@@ -1571,7 +1571,7 @@ export const pages: Record<string, Page> = {
     hero: {
       component: 'wf-standard-hero',
       props: {
-        eyebrow: 'School Life', heading: 'Learning Support', body: 'Every learner understood, supported and empowered, from the Prep through to the Sixth Form.',
+        eyebrow: 'Parents & Community', heading: 'Learning Support', body: 'Every learner understood, supported and empowered, from the Prep through to the Sixth Form.',
         mediaLabel: 'Learning support session',
         // Whole-school master page, tree-parented under About (sitemap tool only - see About's
         // sitemapChildren in primaryNav) even though its real nav home is Prep/Senior/Sixth Form.
@@ -1643,7 +1643,7 @@ export const pages: Record<string, Page> = {
           body: ['What makes the Senior years distinctive.'], ctaLabel: 'Read why families choose us', ctaHref: 'senior-why.html',
         },
       },
-      { component: 'wf-text-media', props: { heading: 'Senior School Life', side: 'left', mediaLabel: 'Senior pupils between lessons', body: ['What a day in the Senior School looks and feels like.'], ctaLabel: 'See Senior School Life', ctaHref: 'senior-life.html' } },
+      { component: 'wf-text-media', props: { heading: 'Senior Parents & Community', side: 'left', mediaLabel: 'Senior pupils between lessons', body: ['What a day in the Senior School looks and feels like.'], ctaLabel: 'See Senior Parents & Community', ctaHref: 'senior-life.html' } },
       { component: 'wf-text-media', props: { heading: 'Academic Life', side: 'right', mediaLabel: 'Senior pupils in a science lesson', body: ['Subjects studied from Year 7 to GCSE.'], ctaLabel: 'See Academic Life', ctaHref: 'senior-academic-life.html' } },
       { component: 'wf-text-media', props: { heading: 'Beyond the Classroom', side: 'left', mediaLabel: 'Pupils on the sports pitch', body: ['Sport, music, drama and 250+ clubs and societies, from debating to Duke of Edinburgh.'], ctaLabel: 'Explore Beyond the Classroom', ctaHref: 'senior-beyond-the-classroom.html' } },
       { component: 'wf-text-media', props: { heading: 'Pastoral Care', side: 'right', mediaLabel: 'Tutor group meeting', body: ['How every Senior pupil is known, supported and challenged.'], ctaLabel: 'Read about pastoral care', ctaHref: 'senior-pastoral-care.html' } },
@@ -1757,8 +1757,8 @@ export const pages: Record<string, Page> = {
     hero: {
       component: 'wf-standard-hero',
       props: {
-        eyebrow: '11+ Senior', heading: 'Senior School Life', body: 'What a day in the Senior School looks and feels like, from the Third Form to GCSE.',
-        mediaLabel: 'Senior pupils between lessons', breadcrumb: bc({ label: '11+ Senior', href: 'senior.html' }, { label: 'Senior School Life', href: 'senior-life.html' }),
+        eyebrow: '11+ Senior', heading: 'Senior Parents & Community', body: 'What a day in the Senior School looks and feels like, from the Third Form to GCSE.',
+        mediaLabel: 'Senior pupils between lessons', breadcrumb: bc({ label: '11+ Senior', href: 'senior.html' }, { label: 'Senior Parents & Community', href: 'senior-life.html' }),
       },
     },
     blocks: [
@@ -2455,21 +2455,21 @@ export const pages: Record<string, Page> = {
     ],
   },
 
-  // --- School Life ---------------------------------------------------------
+  // --- Parents & Community ---------------------------------------------------------
 
   'school-life': {
     hero: {
       component: 'wf-standard-hero',
       props: {
-        eyebrow: 'School Life', heading: 'Day to day at Bancroft’s', body: 'Everything current families need for day-to-day life at Bancroft’s, from our wider school community to the practical details that keep each week running smoothly.',
-        mediaLabel: 'Pupils and parents at a school event', breadcrumb: bc({ label: 'School Life', href: 'school-life.html' }),
+        eyebrow: 'Parents & Community', heading: 'Day to day at Bancroft’s', body: 'Everything current families need for day-to-day life at Bancroft’s, from our wider school community to the practical details that keep each week running smoothly.',
+        mediaLabel: 'Pupils and parents at a school event', breadcrumb: bc({ label: 'Parents & Community', href: 'school-life.html' }),
       },
     },
     blocks: [
-      { component: 'wf-text', props: { align: 'center', body: ['School Life is where current families find the practical information they need day to day, alongside a sense of the wider Bancroft’s community.'] } },
+      { component: 'wf-text', props: { align: 'center', body: ['Parents & Community is where current families find the practical information they need day to day, alongside a sense of the wider Bancroft’s community.'] } },
       {
         component: 'wf-cards', props: {
-          heading: 'Explore School Life', cols: 3,
+          heading: 'Explore Parents & Community', cols: 3,
           items: [
             { href: 'school-life-community.html', heading: 'Community & Partnerships', description: 'Parents, alumni and the wider Bancroft’s network.', imageLabel: 'Parents at a community event', linkText: 'Meet our community' },
             { href: 'term-dates.html', id: 'cta-schoollife-card-term-dates', heading: 'Term Dates', description: 'Term starts, half terms and holidays for the year.', imageLabel: 'Term dates on a school noticeboard', linkText: 'See the Term Dates' },
@@ -2497,8 +2497,8 @@ export const pages: Record<string, Page> = {
     hero: {
       component: 'wf-standard-hero',
       props: {
-        eyebrow: 'School Life', heading: 'Community & Partnerships', body: 'Parents, alumni, faith and service — the wider Bancroft’s community beyond the classroom.',
-        mediaLabel: 'Parents’ Association event', breadcrumb: bc({ label: 'School Life', href: 'school-life.html' }, { label: 'Community & Partnerships', href: 'school-life-community.html' }),
+        eyebrow: 'Parents & Community', heading: 'Community & Partnerships', body: 'Parents, alumni, faith and service — the wider Bancroft’s community beyond the classroom.',
+        mediaLabel: 'Parents’ Association event', breadcrumb: bc({ label: 'Parents & Community', href: 'school-life.html' }, { label: 'Community & Partnerships', href: 'school-life-community.html' }),
       },
     },
     blocks: [
@@ -2569,7 +2569,7 @@ export const pages: Record<string, Page> = {
       component: 'wf-page-header',
       props: {
         heading: 'Term Dates', subtitle: 'Term dates for the 2026 to 2027 school year, for the Prep and Senior School.',
-        breadcrumb: bc({ label: 'School Life', href: 'school-life.html' }, { label: 'Term Dates', href: 'term-dates.html' }),
+        breadcrumb: bc({ label: 'Parents & Community', href: 'school-life.html' }, { label: 'Term Dates', href: 'term-dates.html' }),
       },
     },
     blocks: [
@@ -2627,8 +2627,8 @@ export const pages: Record<string, Page> = {
     hero: {
       component: 'wf-standard-hero',
       props: {
-        eyebrow: 'School Life', heading: 'Weekly Menu', body: 'What’s on the menu in the dining hall this week, including allergen information.',
-        mediaLabel: 'Dining hall lunch service', breadcrumb: bc({ label: 'School Life', href: 'school-life.html' }, { label: 'Weekly Menu', href: 'weekly-menu.html' }),
+        eyebrow: 'Parents & Community', heading: 'Weekly Menu', body: 'What’s on the menu in the dining hall this week, including allergen information.',
+        mediaLabel: 'Dining hall lunch service', breadcrumb: bc({ label: 'Parents & Community', href: 'school-life.html' }, { label: 'Weekly Menu', href: 'weekly-menu.html' }),
       },
     },
     blocks: [
@@ -2671,8 +2671,8 @@ export const pages: Record<string, Page> = {
     hero: {
       component: 'wf-standard-hero',
       props: {
-        eyebrow: 'School Life', heading: 'Getting to Bancroft’s', body: 'By school bus, by public transport, or under your own steam.',
-        mediaLabel: 'School bus at a pick-up point', breadcrumb: bc({ label: 'School Life', href: 'school-life.html' }, { label: 'Getting to Bancroft’s', href: 'getting-to-bancrofts.html' }),
+        eyebrow: 'Parents & Community', heading: 'Getting to Bancroft’s', body: 'By school bus, by public transport, or under your own steam.',
+        mediaLabel: 'School bus at a pick-up point', breadcrumb: bc({ label: 'Parents & Community', href: 'school-life.html' }, { label: 'Getting to Bancroft’s', href: 'getting-to-bancrofts.html' }),
       },
     },
     blocks: [
@@ -2718,8 +2718,8 @@ export const pages: Record<string, Page> = {
     hero: {
       component: 'wf-standard-hero',
       props: {
-        eyebrow: 'School Life', heading: 'Uniform', body: 'Everything you need to know about Bancroft’s uniform, from what to buy to second-hand options.',
-        mediaLabel: 'Pupils in school uniform', breadcrumb: bc({ label: 'School Life', href: 'school-life.html' }, { label: 'Uniform', href: 'uniform.html' }),
+        eyebrow: 'Parents & Community', heading: 'Uniform', body: 'Everything you need to know about Bancroft’s uniform, from what to buy to second-hand options.',
+        mediaLabel: 'Pupils in school uniform', breadcrumb: bc({ label: 'Parents & Community', href: 'school-life.html' }, { label: 'Uniform', href: 'uniform.html' }),
       },
     },
     blocks: [
@@ -2766,8 +2766,8 @@ export const pages: Record<string, Page> = {
     hero: {
       component: 'wf-standard-hero',
       props: {
-        eyebrow: 'School Life', heading: 'Foundation', body: 'Supporting Bancroft’s charitable purpose, including the bursaries that make a Bancroft’s education possible regardless of financial circumstance.',
-        mediaLabel: 'Bancroft’s Foundation', breadcrumb: bc({ label: 'School Life', href: 'school-life.html' }, { label: 'Community & Partnerships', href: 'school-life-community.html' }, { label: 'Foundation', href: 'foundation.html' }),
+        eyebrow: 'Parents & Community', heading: 'Foundation', body: 'Supporting Bancroft’s charitable purpose, including the bursaries that make a Bancroft’s education possible regardless of financial circumstance.',
+        mediaLabel: 'Bancroft’s Foundation', breadcrumb: bc({ label: 'Parents & Community', href: 'school-life.html' }, { label: 'Community & Partnerships', href: 'school-life-community.html' }, { label: 'Foundation', href: 'foundation.html' }),
       },
     },
     blocks: [
@@ -2790,8 +2790,8 @@ export const pages: Record<string, Page> = {
     hero: {
       component: 'wf-standard-hero',
       props: {
-        eyebrow: 'School Life', heading: 'Old Bancroftians', body: 'Once a Bancroftian, always a Bancroftian - staying connected to the school and to each other after you leave.',
-        mediaLabel: 'Old Bancroftians reunion', breadcrumb: bc({ label: 'School Life', href: 'school-life.html' }, { label: 'Community & Partnerships', href: 'school-life-community.html' }, { label: 'Old Bancroftians', href: 'old-bancroftians.html' }),
+        eyebrow: 'Parents & Community', heading: 'Old Bancroftians', body: 'Once a Bancroftian, always a Bancroftian - staying connected to the school and to each other after you leave.',
+        mediaLabel: 'Old Bancroftians reunion', breadcrumb: bc({ label: 'Parents & Community', href: 'school-life.html' }, { label: 'Community & Partnerships', href: 'school-life-community.html' }, { label: 'Old Bancroftians', href: 'old-bancroftians.html' }),
       },
     },
     blocks: [
@@ -3437,7 +3437,7 @@ export const corePages: CorePage[] = [
   // --- 7+ Prep --------------------------------------------------------------
   { label: '7+ Prep', href: 'prep.html', type: 'Landing' },
   { label: 'Why Bancroft’s Prep', href: 'prep-why.html', type: 'Content' },
-  { label: 'Prep School Life', href: 'prep-life.html', type: 'Content' },
+  { label: 'Prep Parents & Community', href: 'prep-life.html', type: 'Content' },
   { label: 'Prep: Academic Life', href: 'prep-academic-life.html', type: 'Content' },
   { label: 'Prep: Beyond the Classroom', href: 'prep-beyond-the-classroom.html', type: 'Landing' },
   { label: 'Prep: Sport', href: 'prep-sport.html', type: 'Content' },
@@ -3450,7 +3450,7 @@ export const corePages: CorePage[] = [
   // --- 11+ Senior -----------------------------------------------------------
   { label: '11+ Senior', href: 'senior.html', type: 'Landing' },
   { label: 'Why Bancroft’s', href: 'senior-why.html', type: 'Content' },
-  { label: 'Senior School Life', href: 'senior-life.html', type: 'Content' },
+  { label: 'Senior Parents & Community', href: 'senior-life.html', type: 'Content' },
   { label: 'Senior: Academic Life', href: 'senior-academic-life.html', type: 'Content' },
   { label: 'Senior: Beyond the Classroom', href: 'senior-beyond-the-classroom.html', type: 'Landing' },
   { label: 'Senior: Sport', href: 'senior-sport.html', type: 'Content' },
@@ -3476,8 +3476,8 @@ export const corePages: CorePage[] = [
   { label: 'Learning Support', href: 'learning-support.html', type: 'Content' },
   { label: 'Results & Destinations', href: 'results-destinations.html', type: 'Content' },
 
-  // --- School Life ------------------------------------------------------------
-  { label: 'School Life', href: 'school-life.html', type: 'Landing' },
+  // --- Parents & Community ------------------------------------------------------------
+  { label: 'Parents & Community', href: 'school-life.html', type: 'Landing' },
   { label: 'Community & Partnerships', href: 'school-life-community.html', type: 'Content' },
   { label: 'Foundation', href: 'foundation.html', type: 'Content' },
   { label: 'Old Bancroftians', href: 'old-bancroftians.html', type: 'Content' },
@@ -3563,10 +3563,10 @@ export const flows: Flow[] = [
   },
   {
     name: 'Current family quick task',
-    description: 'Homepage → School Life → Term Dates, with Weekly Menu and Getting to Bancroft’s beside it.',
+    description: 'Homepage → Parents & Community → Term Dates, with Weekly Menu and Getting to Bancroft’s beside it.',
     steps: [
-      { href: 'index.html', targetId: 'cta-home-school-life-promo', label: 'Homepage', instruction: 'Click “Go to School Life”.' },
-      { href: 'school-life.html', targetId: 'cta-schoollife-card-term-dates', label: 'School Life', instruction: 'Click the “Term Dates” card under Explore School Life. Weekly Menu and Getting to Bancroft’s are beside it.' },
+      { href: 'index.html', targetId: 'cta-home-school-life-promo', label: 'Homepage', instruction: 'Click “Go to Parents & Community”.' },
+      { href: 'school-life.html', targetId: 'cta-schoollife-card-term-dates', label: 'Parents & Community', instruction: 'Click the “Term Dates” card under Explore Parents & Community. Weekly Menu and Getting to Bancroft’s are beside it.' },
     ],
   },
   {
@@ -3614,6 +3614,7 @@ export const flows: Flow[] = [
 export interface ChangelogEntry { date: string; type: 'Added' | 'Changed' | 'Removed' | 'Fixed'; text: string }
 
 export const changelog: ChangelogEntry[] = [
+  { date: '2026-11-24', type: 'Changed', text: 'The "School Life" section is now "Parents & Community" throughout (main menu, overview page heading and title, breadcrumbs and eyebrows on every child page, homepage "Go to" button, sitemap and user-flow labels). Its Community & Partnerships child page keeps that name so the section and page don\'t share one. The "Parents" quick link in the header is now "Parent Hub" so it doesn\'t read as a duplicate (client request). Page addresses unchanged.' },
   { date: '2026-11-16', type: 'Added', text: 'New "Clubs" page under Beyond the Classroom for Prep, Senior and Sixth Form (client request, via Figma comments) - a flavour of club categories rather than a fixed list, since the real roster changes every term. Added alongside Sport/Music/Drama in each hub\'s card grid and (for Senior/Sixth Form) their cross-link button rows.' },
   { date: '2026-11-16', type: 'Added', text: 'Map added to Getting to Bancroft’s, after the client flagged it would help families orient themselves before the route detail (client request, via Figma comments).' },
   { date: '2026-11-16', type: 'Changed', text: '"Vacancies" renamed to "Working at Bancroft’s" and added to the About Us menu (kept its existing footer link too), with a new culture section and video placeholder added above the existing "Current vacancies" listing (client request, via Figma comments).' },

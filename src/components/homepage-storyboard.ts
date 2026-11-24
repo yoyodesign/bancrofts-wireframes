@@ -273,7 +273,7 @@ export class WfHomepageStoryboard extends Light {
                 <footer class="mt-3 text-sm text-gray-500">Year 7 parent</footer>
               </blockquote>
               <div class="mt-6 flex flex-wrap justify-center gap-3 xl:mt-10 xl:gap-4">
-                <a id="cta-home-school-life-promo" href="school-life.html" class="inline-flex items-center rounded-lg bg-gray-800 px-4 py-2 text-sm font-medium text-white hover:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:ring-offset-2 xl:px-6 xl:py-3 xl:text-base">Go to School Life</a>
+                <a id="cta-home-school-life-promo" href="school-life.html" class="inline-flex items-center rounded-lg bg-gray-800 px-4 py-2 text-sm font-medium text-white hover:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:ring-offset-2 xl:px-6 xl:py-3 xl:text-base">Go to Parents &amp; Community</a>
                 <!-- Secondary CTA, not in the Figma content, kept so the "Reputation to
                      conversion via News" walkthrough (see flows, below) still has a homepage
                      starting point for cta-home-news-article. -->

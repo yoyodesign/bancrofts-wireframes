@@ -78,7 +78,7 @@ const PAGES = [
   ['learning-support.html', 'learning-support', '', 'Learning Support'],
   ['results-destinations.html', 'results-destinations', '', 'Results & Destinations'],
 
-  ['school-life.html', 'school-life', 'school-life', 'School Life'],
+  ['school-life.html', 'school-life', 'school-life', 'Parents & Community'],
   ['school-life-community.html', 'school-life-community', 'school-life', 'Community & Partnerships'],
   ['foundation.html', 'foundation', 'school-life', 'Foundation'],
   ['old-bancroftians.html', 'old-bancroftians', 'school-life', 'Old Bancroftians'],
