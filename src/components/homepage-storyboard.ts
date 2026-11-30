@@ -25,7 +25,7 @@ const BOUNDARIES = SCENE_WEIGHTS.reduce<number[]>((acc, w) => [...acc, acc[acc.l
 const btnPrimary = 'inline-flex items-center rounded-lg bg-gray-800 px-4 py-2 text-sm font-medium text-white hover:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:ring-offset-2'
 const btnSecondary = 'inline-flex items-center rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-800 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:ring-offset-2'
 const textLink = 'inline-flex items-center text-sm font-medium text-gray-900 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-2'
-const h2 = 'text-2xl font-semibold text-gray-900 sm:text-3xl xl:text-4xl'
+const h2 = 'text-2xl sm:text-3xl font-semibold text-gray-900'
 
 interface Quote { text: string; who: string }
 const QUOTES: Quote[] = [
@@ -115,10 +115,10 @@ export class WfHomepageStoryboard extends Light {
 
   private entryButton(id: string, href: string, title: string, sub: string) {
     return html`
-      <a id=${id} href=${href}
-        class="flex w-56 shrink-0 snap-center flex-col items-center justify-center rounded-lg bg-gray-800 px-4 py-6 text-center text-white ring-4 ring-gray-400/60 hover:bg-gray-900 focus:outline-none focus-visible:ring-gray-900 sm:w-auto xl:py-10">
-        <span class="text-xl font-medium xl:text-2xl">${title}</span>
-        <span class="mt-1 text-xs font-medium uppercase tracking-wider text-gray-300">${sub}</span>
+      <a id=${id} href=${href} class="w-56 shrink-0 snap-center rounded-xl border border-gray-200 bg-white p-4 text-left hover:border-gray-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 sm:w-auto xl:p-8">
+        <h3 class="font-semibold text-gray-900 xl:text-2xl">${title}</h3>
+        <p class="mt-1 text-sm text-gray-600 xl:mt-2 xl:text-base">${sub}.</p>
+        <span class="mt-2 inline-flex items-center text-sm font-medium text-gray-900 xl:mt-4 xl:text-base">Explore ${arrowIcon()}</span>
       </a>`
   }
 
@@ -132,7 +132,7 @@ export class WfHomepageStoryboard extends Light {
           <div class="sticky top-[calc(var(--wf-bar-h)+4rem)] h-[calc(100svh-var(--wf-bar-h)-4rem)] w-full overflow-hidden">
 
             ${this.panel(0, html`
-              <h1 class="text-3xl font-semibold text-gray-900 sm:text-4xl lg:text-6xl">A London school where children grow</h1>
+              <h1 class="text-3xl sm:text-4xl lg:text-5xl font-semibold text-gray-900">A London school where children grow</h1>
               <p class="mt-4 max-w-xl text-base text-gray-600 sm:text-lg xl:mt-6 xl:text-xl">Academic strength, warmth and community since 1737.</p>
               <div class="mt-8 flex animate-bounce flex-col items-center gap-2 text-gray-400 xl:mt-14">
                 <span class="text-xs font-medium uppercase tracking-wide">Scroll to discover</span>
@@ -143,9 +143,8 @@ export class WfHomepageStoryboard extends Light {
             <!-- Closing state - the choice of entry point. Buttons scroll sideways on narrow
                  screens rather than stacking, so the stage stays one screen tall. -->
             ${this.panel(1, html`
-              <h2 class="text-3xl font-semibold text-gray-900 sm:text-4xl xl:text-6xl">Where will your <em>journey</em> begin?</h2>
-              <p class="mt-3 text-gray-600 xl:mt-5 xl:text-xl">Three entry points, one community from 7 to 18.</p>
-              <span aria-hidden="true" class="mt-6 block h-px w-14 bg-gray-400 xl:mt-10"></span>
+              <h2 class="text-2xl font-semibold text-gray-900 sm:text-3xl xl:text-5xl">Where will your journey begin?</h2>
+              <p class="mt-2 text-gray-600 xl:mt-4 xl:text-xl">Three entry points, one community from 7 to 18.</p>
               <div class="mt-6 flex w-full max-w-3xl snap-x gap-4 overflow-x-auto px-2 pb-2 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 xl:mt-10 xl:max-w-5xl xl:gap-8">
                 ${this.entryButton('cta-home-prep', 'prep.html', '7+ Prep', 'Ages 7 to 11')}
                 ${this.entryButton('cta-home-senior', 'senior.html', '11+ Senior', 'Ages 11 to 16')}
@@ -184,7 +183,7 @@ export class WfHomepageStoryboard extends Light {
             ${mediaPlaceholder('A smiling teacher during a house performing arts competition', 'aspect-[3/2]')}
           </div>
           <div class="absolute bottom-0 right-0 w-2/5 sm:w-1/3">
-            ${mediaPlaceholder('A music teacher encouraging a pupil at the drum kit', 'aspect-[3/4]', 'ring-8 ring-white')}
+            ${mediaPlaceholder('A music teacher encouraging a pupil at the drum kit', 'aspect-[3/4]')}
           </div>
         </section>
 
@@ -207,8 +206,8 @@ export class WfHomepageStoryboard extends Light {
             ${videoPlaceholder(this.welcomePlaying ? 'Playing: Alex, Head of Bancroft’s, introduces the school' : 'Alex, Head of Bancroft’s, in the quad', () => { this.welcomePlaying = true }, 'aspect-[4/5]')}
           </div>
           <div class="md:col-span-6 md:col-start-7">
-            <h2 class="text-sm font-medium uppercase tracking-wider text-gray-500">A welcome from our Head</h2>
-            <p class="mt-4 text-2xl font-medium text-gray-900 sm:text-3xl">Watch Alex introduce Bancroft’s, and hear what makes our school community so special.</p>
+            <h2 class=${h2}>A welcome from our Head</h2>
+            <p class="mt-4 text-gray-600 sm:text-lg">Watch Alex introduce Bancroft’s, and hear what makes our school community so special.</p>
             <a id="cta-home-welcome-read" href="about-welcome.html" class="${btnSecondary} mt-6">Read the Head’s welcome</a>
           </div>
         </section>
@@ -218,8 +217,8 @@ export class WfHomepageStoryboard extends Light {
           <h2 class=${h2}>Life at Bancroft’s</h2>
           <p class="mt-3 text-gray-600">Don’t take our word for it. Hear it from the families who know us best.</p>
           <figure class="mt-8 min-h-32">
-            <blockquote class="text-xl font-medium text-gray-900 sm:text-2xl xl:text-3xl">&ldquo;${q.text}&rdquo;</blockquote>
-            <figcaption class="mt-3 text-xs font-medium uppercase tracking-wider text-gray-500">${q.who}</figcaption>
+            <blockquote class="text-xl sm:text-2xl font-medium text-gray-900">&ldquo;${q.text}&rdquo;</blockquote>
+            <figcaption class="mt-4 text-sm text-gray-500">${q.who}</figcaption>
           </figure>
           <div class="mt-4 flex justify-center gap-1">
             ${QUOTES.map((_, i) => html`
@@ -238,8 +237,7 @@ export class WfHomepageStoryboard extends Light {
         <!-- 9. Latest news - intro column, then two article cards. -->
         <section class="grid gap-8 md:grid-cols-12">
           <div class="md:col-span-4">
-            <span aria-hidden="true" class="block h-px w-full bg-gray-300"></span>
-            <h2 class="${h2} mt-6">Latest news</h2>
+            <h2 class=${h2}>Latest news</h2>
             <p class="mt-3 text-gray-600">There’s always a lot going on here at Bancroft’s. From exciting plays to thrilling sports matches.</p>
             <a id="cta-home-news-all" href="news.html" class="${btnSecondary} mt-6">See all news</a>
           </div>
@@ -250,22 +248,20 @@ export class WfHomepageStoryboard extends Light {
             <article class="md:col-span-4">
               <a id=${n.id} href=${n.href} class="group block focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-2">
                 ${mediaPlaceholder(n.img, 'aspect-[4/3]')}
-                <p class="mt-4 text-xs font-medium uppercase tracking-wider text-gray-500">${n.meta}</p>
+                <p class="mt-4 text-sm text-gray-500">${n.meta}</p>
                 <h3 class="mt-2 text-lg font-semibold text-gray-900 group-hover:underline">${n.title}</h3>
               </a>
             </article>`)}
         </section>
 
-        <!-- 10. Visit promo - full-width image with the invitation centred over it. -->
-        <section id="visit" class="relative overflow-hidden rounded-lg">
-          ${mediaPlaceholder('The quad, illustrated', 'aspect-[4/5] sm:aspect-[21/9]', '', 'rounded-lg')}
-          <div class="absolute inset-0 flex items-center justify-center p-6">
-            <div class="max-w-xl rounded-lg bg-white/90 p-6 text-center sm:p-10">
-              <h2 class=${h2}>See Bancroft’s for yourself</h2>
-              <p class="mt-3 text-gray-600">The best way to know if Bancroft’s is right for your child is to visit. Meet our pupils and staff, explore the grounds and feel the community first-hand.</p>
-              <a id="cta-home-visit" href="book-a-visit.html" class="${btnPrimary} mt-6">Book a visit</a>
-            </div>
+        <!-- 10. Visit promo - the invitation, then a full-width image. -->
+        <section id="visit">
+          <div class="mx-auto max-w-2xl text-center">
+            <h2 class=${h2}>See Bancroft’s for yourself</h2>
+            <p class="mt-3 text-gray-600">The best way to know if Bancroft’s is right for your child is to visit. Meet our pupils and staff, explore the grounds and feel the community first-hand.</p>
+            <a id="cta-home-visit" href="book-a-visit.html" class="${btnPrimary} mt-6">Book a visit</a>
           </div>
+          <div class="mt-8">${mediaPlaceholder('The quad', 'aspect-[21/9]')}</div>
         </section>
 
       </div>`
