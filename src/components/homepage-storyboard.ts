@@ -1,114 +1,90 @@
 import { html, type TemplateResult } from 'lit'
 import { customElement, state } from 'lit/decorators.js'
 import { Light } from '../base'
-import { arrowIcon, videoPlaceholder } from './utils'
+import { arrowIcon, mediaPlaceholder, videoPlaceholder } from './utils'
 
-interface Beat { id: string; label: string; caption: string }
+interface Scene { id: string; caption: string }
 
-const BEATS: Beat[] = [
-  { id: 'beat-gate', label: 'The Tower', caption: 'Static shot. Front tower, formal and still.' },
-  { id: 'beat-archway', label: 'Archway', caption: 'A dark passage through the tower — the quad glows ahead as a rectangle of light.' },
-  { id: 'beat-credibility', label: 'The Quad', caption: 'Drone orbit begins, facing back toward the tower and fountain.' },
-  { id: 'beat-welcome', label: 'Old Tree', caption: 'Orbit continues over the open lawn and the quad’s central tree.' },
-  { id: 'beat-invitation', label: 'Cloister', caption: 'Orbit continues toward the cloister and chapel walkway, warmest light of the sequence.' },
+/** The hero is still a scroll-driven scene, but cut down to a single beat (per the
+ *  homepage concept): it opens on the school's line and ends on the "Where will your
+ *  journey begin?" choice. Everything else that used to be a beat (results, the Head's
+ *  welcome, Life at Bancroft's) is now an ordinary section in the normal document flow
+ *  below, matching the concept's component structure. */
+const SCENES: Scene[] = [
+  { id: 'hero-open', caption: 'Watercolour illustration of the school, revealed as you scroll.' },
+  { id: 'hero-journey', caption: 'Illustration settles behind the choice of entry point.' },
 ]
 
-/** Scroll-distance weight of each beat, in units of one viewport height (100svh).
- *  The Gate is a static establishing shot, not a camera move — holding it for a full
- *  screen-height of scroll like every other beat made the very first scroll input feel
- *  like it did nothing. Weighting it much smaller hands off to The Archway almost as
- *  soon as the user starts scrolling, while every other beat keeps its full-screen
- *  hold (the pacing the rest of the fly-through is built on). */
-const BEAT_WEIGHTS = [0.08, 1, 1, 1, 1]
-const TOTAL_BEAT_WEIGHT = BEAT_WEIGHTS.reduce((sum, w) => sum + w, 0)
-/** Cumulative weight, normalised to [0, 1] — BEAT_BOUNDARIES[i] is where beat i starts. */
-const BEAT_BOUNDARIES = BEAT_WEIGHTS.reduce<number[]>((acc, w) => [...acc, acc[acc.length - 1] + w / TOTAL_BEAT_WEIGHT], [0])
+/** Scroll-distance weight of each state, in units of one viewport height (100svh). The
+ *  opening state is short so the first scroll input visibly moves things on; the closing
+ *  choice holds for a full screen before the stage releases into the sections below. */
+const SCENE_WEIGHTS = [0.6, 1]
+const TOTAL_WEIGHT = SCENE_WEIGHTS.reduce((sum, w) => sum + w, 0)
+const BOUNDARIES = SCENE_WEIGHTS.reduce<number[]>((acc, w) => [...acc, acc[acc.length - 1] + w / TOTAL_WEIGHT], [0])
 
-/** LOCAL ONLY — not yet pushed to the deployed site, per the brief.
+const btnPrimary = 'inline-flex items-center rounded-lg bg-gray-800 px-4 py-2 text-sm font-medium text-white hover:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:ring-offset-2'
+const btnSecondary = 'inline-flex items-center rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-800 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:ring-offset-2'
+const textLink = 'inline-flex items-center text-sm font-medium text-gray-900 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-2'
+const h2 = 'text-2xl font-semibold text-gray-900 sm:text-3xl xl:text-4xl'
+
+interface Quote { text: string; who: string }
+const QUOTES: Quote[] = [
+  { text: 'Within a term, she wasn’t just settled. She’d found her people.', who: 'Year 7 parent' },
+  { text: 'Wireframe note: second family quote to be supplied by the school.', who: 'Parent' },
+  { text: 'Wireframe note: third family quote to be supplied by the school.', who: 'Parent' },
+]
+
+/** Bespoke homepage, matching the homepage concept's layout and component order:
  *
- *  Bespoke, one-off homepage replacement: a scroll-driven fly-through of the school
- *  building (front gate -> archway -> three drone orbits of the quad), prototyped here
- *  as closely to the real mechanic as a static wireframe reasonably can — one
- *  full-viewport scene pinned in place while scroll advances which beat is showing,
- *  rather than five sections stacked in the normal document flow. Content-and-structure
- *  wireframe, not a visual mockup: scenes are plain grey placeholders with a caption
- *  describing the intended camera move, no branding, no photography.
+ *   1. Scrolling hero (one beat): "A London school where children grow" -> "Where will
+ *      your journey begin?" with the 7+ / 11+ / 16+ entry buttons.
+ *   2. Intro paragraph + "Getting to Bancroft's" link.
+ *   3. Media pair (large image, smaller overlapping image).
+ *   4. Results that speak for themselves.
+ *   5. Decorative illustration (right).
+ *   6. A welcome from our Head (video left, copy right).
+ *   7. Life at Bancroft's (rotating family quotes).
+ *   8. Decorative illustration (left).
+ *   9. Latest news (intro column + two article cards).
+ *  10. "See Bancroft's for yourself" visit promo.
  *
- *  THE MECHANIC — sticky + scroll-position, not scroll-jacking: a tall track
- *  (TOTAL_BEAT_WEIGHT * 100svh — see BEAT_WEIGHTS) holds one `position: sticky`
- *  viewport-height stage. The five beats are absolutely-stacked panels inside that
- *  stage, crossfaded by opacity as a scroll listener computes progress through the
- *  track and maps it to a beat index via BEAT_BOUNDARIES. This keeps scrolling 100%
- *  native (wheel, trackpad, touch, keyboard, screen
- *  readers all work exactly as they already do) — a true scroll-jacking
- *  implementation would fight all of those for a marginal fidelity gain. Once the
- *  user scrolls past the track's own height, the sticky stage releases on its own
- *  (inherent to `position: sticky` — nothing bespoke needed) and normal scroll
- *  carries on down into the footer.
+ *  Content-and-structure wireframe, not a visual mockup: grey placeholders and captions
+ *  stand in for the concept's watercolour illustration, photography and video.
  *
- *  Deliberately doesn't compose from the shared wf-* kit: this is a one-off
- *  experience allowed its own layout, free of the rest of the kit's conventions.
- *  page-body.ts renders this directly in place of the usual hero/blocks loop when
- *  page is 'homepage'.
+ *  THE HERO MECHANIC — sticky + scroll-position, not scroll-jacking: a tall track holds
+ *  one `position: sticky` stage; its two states are absolutely-stacked panels crossfaded
+ *  by opacity as scroll progresses through the track. Scrolling stays fully native.
  *
  *  Every CTA id an existing user-journey walkthrough depends on (cta-home-prep,
  *  cta-home-senior, cta-home-sixth-form, cta-home-school-life-promo,
- *  cta-home-news-article) is kept on its natural equivalent element here, so those
- *  journeys still work unchanged. */
+ *  cta-home-news-article) is kept on its natural equivalent element here. */
 @customElement('wf-homepage-storyboard')
 export class WfHomepageStoryboard extends Light {
-  @state() private activeBeat = 0
+  @state() private activeScene = 0
   @state() private welcomePlaying = false
-  /** False once the track has fully scrolled past the header line and the real
-   *  footer has taken over the viewport — the rail has nothing left to jump to at
-   *  that point, so it's hidden rather than left floating over unrelated content. */
-  @state() private showRail = true
+  @state() private activeQuote = 0
 
   firstUpdated() {
     window.addEventListener('scroll', this.onScroll, { passive: true })
     this.onScroll()
-    // wf-site-footer's own <footer> carries mt-20, invisible on every other page since
-    // it's filled with the same pale page background above and below it. This scene uses
-    // a visibly darker bg-gray-200, so that 80px reads as a stray lighter "bar" between
-    // the scene and the footer. <footer> is a sibling of <main> in the page shell, not a
-    // descendant of it - <main>'s own bottom padding sits between this component and the
-    // footer and blocks normal margin collapsing from ever reaching it, so nothing this
-    // component renders inside <main> can cover that margin. Zeroing it directly, scoped
-    // to this component's own lifecycle, is the only way to actually reach it. Scoped to
-    // wf-site-footer's own <footer> specifically (not a bare 'footer' selector) since the
-    // quote beat's <footer> (its attribution line) is otherwise the first match in the DOM.
-    const footerEl = document.querySelector<HTMLElement>('wf-site-footer footer')
-    if (footerEl) footerEl.style.marginTop = '0'
   }
 
   disconnectedCallback() {
     super.disconnectedCallback()
     window.removeEventListener('scroll', this.onScroll)
-    const footerEl = document.querySelector<HTMLElement>('wf-site-footer footer')
-    if (footerEl) footerEl.style.marginTop = ''
   }
 
   private track(): HTMLElement | null {
     return this.querySelector('#storyboard-track')
   }
 
-  /** Pixels the sticky header itself occupies (--wf-bar-h, the walkthrough bar when
-   *  active, plus its own fixed 4rem/h-16) — the sticky stage pins at this offset,
-   *  not the bare viewport top, matching the same top-[calc(var(--wf-bar-h)+4rem)]
-   *  convention the rest of the kit already uses for "sits right below the header".
-   *  Getting this right is what fixes both the dead scroll zone before the stage
-   *  visually starts, and the sub-pixel seam at release (the stage's own height was
-   *  previously computed against the bare viewport too, running it a fraction past
-   *  where it was actually pinned). */
+  /** Pixels the sticky header occupies (--wf-bar-h for the walkthrough bar, plus its own
+   *  4rem) — the stage pins just below it, not at the bare viewport top. */
   private headerOffset(): number {
     const barH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--wf-bar-h')) || 0
     return barH + 64
   }
 
-  /** Progress through the track, from the wrapper's own position — not an
-   *  IntersectionObserver on invisible markers, which doesn't apply here since the
-   *  "stage" itself never leaves the viewport while pinned. `total` is the distance
-   *  the track can scroll under the pinned stage before releasing it. */
   private onScroll = () => {
     const el = this.track()
     if (!el) return
@@ -118,171 +94,180 @@ export class WfHomepageStoryboard extends Light {
     const total = rect.height - stageH
     const progress = total <= 0 ? 0 : Math.min(1, Math.max(0, (header - rect.top) / total))
     let i = 0
-    for (let j = BEATS.length - 1; j >= 0; j--) {
-      if (progress >= BEAT_BOUNDARIES[j]) { i = j; break }
+    for (let j = SCENES.length - 1; j >= 0; j--) {
+      if (progress >= BOUNDARIES[j]) { i = j; break }
     }
-    if (i !== this.activeBeat) this.activeBeat = i
-    // Hide once all 5 beats have been reached (progress === 1), not once the stage
-    // has fully cleared the header line - the latter needs more scroll distance than
-    // a short footer can actually provide, so it could never trigger in practice.
-    // There's nothing left to jump to once the last beat has been reached anyway.
-    const showRail = progress < 1
-    if (showRail !== this.showRail) this.showRail = showRail
+    if (i !== this.activeScene) this.activeScene = i
   }
 
-  /** Scrolls to the middle of a beat's own range within the track, not its exact
-   *  boundary — avoids landing exactly on a rounding edge between two beats. */
-  private jumpTo(i: number) {
-    const el = this.track()
-    if (!el) return
-    const header = this.headerOffset()
-    const rect = el.getBoundingClientRect()
-    const stageH = window.innerHeight - header
-    const total = rect.height - stageH
-    const trackDocTop = rect.top + window.scrollY
-    const targetProgress = (BEAT_BOUNDARIES[i] + BEAT_BOUNDARIES[i + 1]) / 2
-    window.scrollTo({ top: trackDocTop + targetProgress * Math.max(total, 0), behavior: 'smooth' })
-  }
-
-  private rail() {
-    if (!this.showRail) return ''
-    return html`
-      <nav aria-label="Jump to section"
-        class="fixed z-30 right-2 top-1/2 -translate-y-1/2 flex flex-col gap-3 sm:right-4">
-        ${BEATS.map((b, i) => html`
-          <button type="button" aria-label=${b.label} aria-current=${this.activeBeat === i ? 'true' : 'false'}
-            @click=${() => this.jumpTo(i)}
-            class="group flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full
-                   focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-2 lg:justify-start">
-            <span class="h-2.5 w-2.5 rounded-full transition-colors ${this.activeBeat === i ? 'bg-gray-900' : 'bg-gray-300 group-hover:bg-gray-500'}"></span>
-            <span class="hidden text-xs font-medium lg:inline ${this.activeBeat === i ? 'text-gray-900' : 'text-gray-500'}">${b.label}</span>
-          </button>`)}
-      </nav>`
-  }
-
-  /** One absolutely-stacked, full-viewport panel. Crossfades by opacity rather than
-   *  display:none so the transition is soft, not a hard cut; pointer-events is toggled
-   *  alongside opacity so an inactive panel's links can't be tabbed/clicked into.
-   *
-   *  The caption lives inside the same centred content block as everything else,
-   *  not pinned to the panel's own bottom edge as a separate element — during the
-   *  sticky stage's final release (sliding away as an ordinary block once scroll
-   *  passes the track's own height), only the bottom slice of a tall panel stays in
-   *  the visible band. A caption anchored independently at the panel's bottom would
-   *  be the one thing left in that slice once the real content above it had already
-   *  scrolled out of view, reading as a stray caption on bare grey. Keeping it in
-   *  the same flow means that slice either shows real content with its caption, or
-   *  nothing — never an orphaned fragment. */
+  /** One absolutely-stacked, full-stage panel. Opacity crossfade with pointer-events
+   *  toggled alongside, so the inactive panel's links can't be tabbed or clicked into. */
   private panel(i: number, body: TemplateResult): TemplateResult {
-    const active = this.activeBeat === i
+    const active = this.activeScene === i
     return html`
       <div aria-hidden=${!active} class="absolute inset-0 flex flex-col bg-gray-200 transition-opacity duration-500 ${active ? 'opacity-100' : 'pointer-events-none opacity-0'}">
-        <!-- px grows below lg to reserve room for the fixed quick-jump rail at right-4/right-6
-             (dots-only there, see rail()) - symmetric on both sides so the column just narrows
-             and stays centred, rather than visibly shifting left. lg+ drops back to px-6 since
-             the rail there sits further out with its own label text and content has more room. -->
-        <div class="flex min-h-0 flex-1 flex-col items-center justify-center overflow-y-auto px-12 py-8 text-center sm:px-14 lg:px-6">
+        <div class="flex min-h-0 flex-1 flex-col items-center justify-center overflow-y-auto px-6 py-8 text-center">
           ${body}
-          <p class="mt-6 text-center text-xs italic text-gray-500">${BEATS[i].caption}</p>
+          <p class="mt-6 text-center text-xs italic text-gray-500">${SCENES[i].caption}</p>
         </div>
       </div>`
   }
 
-  render() {
+  private entryButton(id: string, href: string, title: string, sub: string) {
     return html`
-      <!-- Rail rendered OUTSIDE the full-bleed wrapper below, not nested inside it: that wrapper
-           carries a transform (see its own comment), and a transform on any ancestor makes that
-           ancestor the containing block for position:fixed descendants instead of the viewport -
-           the rail was nested inside it and had stopped being fixed to the screen, scrolling with
-           the page like an ordinary element. Rendering it as a sibling here, with no transformed
-           ancestor between it and the viewport, restores normal fixed behaviour. -->
-      ${this.rail()}
+      <a id=${id} href=${href}
+        class="flex w-56 shrink-0 snap-center flex-col items-center justify-center rounded-lg bg-gray-800 px-4 py-6 text-center text-white ring-4 ring-gray-400/60 hover:bg-gray-900 focus:outline-none focus-visible:ring-gray-900 sm:w-auto xl:py-10">
+        <span class="text-xl font-medium xl:text-2xl">${title}</span>
+        <span class="mt-1 text-xs font-medium uppercase tracking-wider text-gray-300">${sub}</span>
+      </a>`
+  }
 
-      <!-- Full-bleed breakout: <main> is mx-auto max-w-[1600px], and the earlier -mx-4/-mx-6/-mx-8
-           trick only cancelled its padding, not that width cap - the scene was reading as a
-           grey box with visible white margins on anything wider than 1600px. left-1/2 plus a
-           -50% transform re-centres this wrapper on the viewport regardless of main's own
-           (narrower, but still viewport-centred via its own mx-auto) width, giving the scene
-           true edge-to-edge width on any monitor. Vertical negative margin still cancels
-           main's own py padding, unrelated to this. -->
-      <div class="relative left-1/2 w-screen -translate-x-1/2 -my-12 sm:-my-16">
-        <div id="storyboard-track" class="relative" style="height: calc(${TOTAL_BEAT_WEIGHT} * 100svh)">
+  private hero() {
+    return html`
+      <!-- Full-bleed breakout: <main> is mx-auto max-w-[1600px]; left-1/2 plus a -50% transform
+           re-centres the stage on the viewport so the scene runs edge to edge. Only the top
+           margin is cancelled (main's own padding) - the sections below follow in normal flow. -->
+      <div class="relative left-1/2 w-screen -translate-x-1/2 -mt-12 sm:-mt-16">
+        <div id="storyboard-track" class="relative" style="height: calc(${TOTAL_WEIGHT + 1} * 100svh)">
           <div class="sticky top-[calc(var(--wf-bar-h)+4rem)] h-[calc(100svh-var(--wf-bar-h)-4rem)] w-full overflow-hidden">
 
-            <!-- 1. The Gate — no CTA by design; "Book a Visit" is always in the header. -->
             ${this.panel(0, html`
-              <h1 class="text-3xl sm:text-4xl lg:text-5xl font-semibold text-gray-900">A London school with room to grow.</h1>
-              <p class="mt-4 max-w-xl text-base text-gray-600 sm:text-lg xl:mt-6 xl:max-w-2xl xl:text-xl">Academic strength, warmth and community since 1737.</p>
+              <h1 class="text-3xl font-semibold text-gray-900 sm:text-4xl lg:text-6xl">A London school where children grow</h1>
+              <p class="mt-4 max-w-xl text-base text-gray-600 sm:text-lg xl:mt-6 xl:text-xl">Academic strength, warmth and community since 1737.</p>
               <div class="mt-8 flex animate-bounce flex-col items-center gap-2 text-gray-400 xl:mt-14">
                 <span class="text-xs font-medium uppercase tracking-wide">Scroll to discover</span>
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
               </div>
             `)}
 
-            <!-- 2. The Archway — the choice, right before arriving. Cards scroll horizontally
-                 on narrow screens rather than stacking, so this stays one screen tall. -->
+            <!-- Closing state - the choice of entry point. Buttons scroll sideways on narrow
+                 screens rather than stacking, so the stage stays one screen tall. -->
             ${this.panel(1, html`
-              <h2 class="text-2xl font-semibold text-gray-900 sm:text-3xl xl:text-5xl">Where will your journey begin?</h2>
-              <p class="mt-2 text-gray-600 xl:mt-4 xl:text-xl">Three entry points, one community from 7 to 18.</p>
-              <div class="mt-6 flex w-full max-w-3xl snap-x gap-4 overflow-x-auto px-2 pb-2 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 xl:mt-12 xl:max-w-5xl xl:gap-8">
-                <a id="cta-home-prep" href="prep.html" class="w-56 shrink-0 snap-center rounded-xl border border-gray-200 bg-white p-4 text-left hover:border-gray-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 sm:w-auto xl:p-8">
-                  <h3 class="font-semibold text-gray-900 xl:text-2xl">7+ Prep</h3>
-                  <p class="mt-1 text-sm text-gray-600 xl:mt-2 xl:text-base">Ages 7 to 11.</p>
-                  <span class="mt-2 inline-flex items-center text-sm font-medium text-gray-900 xl:mt-4 xl:text-base">Explore ${arrowIcon()}</span>
-                </a>
-                <a id="cta-home-senior" href="senior.html" class="w-56 shrink-0 snap-center rounded-xl border border-gray-200 bg-white p-4 text-left hover:border-gray-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 sm:w-auto xl:p-8">
-                  <h3 class="font-semibold text-gray-900 xl:text-2xl">11+ Senior</h3>
-                  <p class="mt-1 text-sm text-gray-600 xl:mt-2 xl:text-base">Ages 11 to 16.</p>
-                  <span class="mt-2 inline-flex items-center text-sm font-medium text-gray-900 xl:mt-4 xl:text-base">Explore ${arrowIcon()}</span>
-                </a>
-                <a id="cta-home-sixth-form" href="sixth-form.html" class="w-56 shrink-0 snap-center rounded-xl border border-gray-200 bg-white p-4 text-left hover:border-gray-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 sm:w-auto xl:p-8">
-                  <h3 class="font-semibold text-gray-900 xl:text-2xl">16+ Sixth Form</h3>
-                  <p class="mt-1 text-sm text-gray-600 xl:mt-2 xl:text-base">The final two years.</p>
-                  <span class="mt-2 inline-flex items-center text-sm font-medium text-gray-900 xl:mt-4 xl:text-base">Explore ${arrowIcon()}</span>
-                </a>
-              </div>
-            `)}
-
-            <!-- 3. Quad, orbit 1 — credibility. -->
-            ${this.panel(2, html`
-              <h2 class="text-2xl font-semibold text-gray-900 sm:text-3xl xl:text-5xl">Proof, carved in stone</h2>
-              <p class="mx-auto mt-2 max-w-xl text-sm text-gray-600 sm:text-base xl:mt-4 xl:max-w-2xl xl:text-xl">85% of our leavers go on to top-25% universities. Every Sixth Former studies maths.</p>
-              <div class="mt-6 flex flex-wrap justify-center gap-3 xl:mt-10 xl:gap-4">
-                <a id="cta-home-academic-promo" href="results-destinations.html" class="inline-flex items-center rounded-lg bg-gray-800 px-4 py-2 text-sm font-medium text-white hover:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:ring-offset-2 xl:px-6 xl:py-3 xl:text-base">Our academic results</a>
-                <a id="cta-home-rankings-promo" href="about-awards-recognition.html" class="inline-flex items-center rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-800 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:ring-offset-2 xl:px-6 xl:py-3 xl:text-base">Awards & recognition</a>
-              </div>
-            `)}
-
-            <!-- 4. Quad, orbit 2 — the Head's welcome. Primary CTA plays the video in place; secondary routes to the full page. -->
-            ${this.panel(3, html`
-              <h2 class="text-2xl font-semibold text-gray-900 sm:text-3xl xl:text-5xl">A welcome from our Head</h2>
-              <div class="mt-4 w-full max-w-xs xl:mt-8 xl:max-w-lg">
-                ${videoPlaceholder(this.welcomePlaying ? 'Playing: a welcome from our Head' : 'A welcome from our Head', () => { this.welcomePlaying = true }, 'aspect-video w-full', 'rounded-lg')}
-              </div>
-              <p class="mt-4 max-w-md text-sm text-gray-600 xl:mt-6 xl:max-w-xl xl:text-lg">Read why our Head believes Bancroft’s offers a genuinely complete school experience, academically and beyond.</p>
-              <a id="cta-home-welcome-read" href="about-welcome.html" class="mt-3 inline-flex items-center text-sm font-medium text-gray-900 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-2 xl:mt-4 xl:text-base">Read the Head’s welcome ${arrowIcon()}</a>
-            `)}
-
-            <!-- 5. Quad, orbit 3 — news, community, the closing invitation. Cards scroll
-                 horizontally on narrow screens, same reasoning as beat 2. -->
-            ${this.panel(4, html`
-              <h2 class="text-2xl font-semibold text-gray-900 sm:text-3xl xl:text-5xl">Life at Bancroft’s</h2>
-              <p class="mx-auto mt-2 max-w-xl text-sm text-gray-600 sm:text-base xl:mt-4 xl:max-w-2xl xl:text-xl">Don’t take our word for it. Hear it from the families who know us best.</p>
-              <blockquote class="mx-auto mt-6 max-w-2xl xl:mt-10">
-                <p class="text-xl font-medium text-gray-900 sm:text-2xl xl:text-3xl">&ldquo;Within a term, she wasn’t just settled. She’d found her people.&rdquo;</p>
-                <footer class="mt-3 text-sm text-gray-500">Year 7 parent</footer>
-              </blockquote>
-              <div class="mt-6 flex flex-wrap justify-center gap-3 xl:mt-10 xl:gap-4">
-                <a id="cta-home-school-life-promo" href="school-life.html" class="inline-flex items-center rounded-lg bg-gray-800 px-4 py-2 text-sm font-medium text-white hover:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:ring-offset-2 xl:px-6 xl:py-3 xl:text-base">Go to Parents &amp; Community</a>
-                <!-- Secondary CTA, not in the Figma content, kept so the "Reputation to
-                     conversion via News" walkthrough (see flows, below) still has a homepage
-                     starting point for cta-home-news-article. -->
-                <a id="cta-home-news-article" href="news-article-a.html" class="inline-flex items-center rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-800 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:ring-offset-2 xl:px-6 xl:py-3 xl:text-base">See our latest news</a>
+              <h2 class="text-3xl font-semibold text-gray-900 sm:text-4xl xl:text-6xl">Where will your <em>journey</em> begin?</h2>
+              <p class="mt-3 text-gray-600 xl:mt-5 xl:text-xl">Three entry points, one community from 7 to 18.</p>
+              <span aria-hidden="true" class="mt-6 block h-px w-14 bg-gray-400 xl:mt-10"></span>
+              <div class="mt-6 flex w-full max-w-3xl snap-x gap-4 overflow-x-auto px-2 pb-2 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 xl:mt-10 xl:max-w-5xl xl:gap-8">
+                ${this.entryButton('cta-home-prep', 'prep.html', '7+ Prep', 'Ages 7 to 11')}
+                ${this.entryButton('cta-home-senior', 'senior.html', '11+ Senior', 'Ages 11 to 16')}
+                ${this.entryButton('cta-home-sixth-form', 'sixth-form.html', '16+ Sixth Form', 'The final two years')}
               </div>
             `)}
 
           </div>
         </div>
+      </div>`
+  }
+
+  private illustration(side: 'left' | 'right') {
+    return html`
+      <div class="flex ${side === 'right' ? 'justify-end' : 'justify-start'}">
+        ${mediaPlaceholder(`Decorative watercolour illustration (${side})`, 'aspect-[4/3]', 'w-1/2 max-w-sm sm:w-1/3')}
+      </div>`
+  }
+
+  render() {
+    const q = QUOTES[this.activeQuote]
+    return html`
+      ${this.hero()}
+
+      <div class="mt-16 space-y-20 sm:mt-24 sm:space-y-28">
+
+        <!-- 2. Intro -->
+        <section class="mx-auto max-w-3xl text-center">
+          <p class="text-lg text-gray-700 sm:text-xl xl:text-2xl">An independent, co-educational day school for ages 7 to 18 in Woodford Green, North East London. On the edge of Epping Forest, within easy reach of the City, Bancroft’s combines academic ambition with a genuinely warm community.</p>
+          <a id="cta-home-getting-here" href="getting-to-bancrofts.html" class="${textLink} mt-6">Getting to Bancroft’s ${arrowIcon()}</a>
+        </section>
+
+        <!-- 3. Media pair - a large image with a smaller one overlapping its lower right. -->
+        <section aria-label="Life at the school in pictures" class="relative mx-auto max-w-5xl pb-16 sm:pb-24">
+          <div class="w-4/5 sm:w-2/3">
+            ${mediaPlaceholder('A smiling teacher during a house performing arts competition', 'aspect-[3/2]')}
+          </div>
+          <div class="absolute bottom-0 right-0 w-2/5 sm:w-1/3">
+            ${mediaPlaceholder('A music teacher encouraging a pupil at the drum kit', 'aspect-[3/4]', 'ring-8 ring-white')}
+          </div>
+        </section>
+
+        <!-- 4. Results -->
+        <section class="mx-auto max-w-2xl text-center">
+          <h2 class=${h2}>Results that speak for themselves</h2>
+          <p class="mt-4 text-gray-600 sm:text-lg">Year after year, 85% of our leavers win places at top-25% universities.</p>
+          <div class="mt-6 flex flex-wrap justify-center gap-3">
+            <a id="cta-home-academic-promo" href="results-destinations.html" class=${btnPrimary}>Our academic results</a>
+            <a id="cta-home-rankings-promo" href="about-awards-recognition.html" class=${btnSecondary}>Awards &amp; recognition</a>
+          </div>
+        </section>
+
+        <!-- 5. Illustration -->
+        ${this.illustration('right')}
+
+        <!-- 6. Head's welcome - video left, copy right (stacks on mobile). -->
+        <section class="grid items-center gap-8 md:grid-cols-12">
+          <div class="md:col-span-5">
+            ${videoPlaceholder(this.welcomePlaying ? 'Playing: Alex, Head of Bancroft’s, introduces the school' : 'Alex, Head of Bancroft’s, in the quad', () => { this.welcomePlaying = true }, 'aspect-[4/5]')}
+          </div>
+          <div class="md:col-span-6 md:col-start-7">
+            <h2 class="text-sm font-medium uppercase tracking-wider text-gray-500">A welcome from our Head</h2>
+            <p class="mt-4 text-2xl font-medium text-gray-900 sm:text-3xl">Watch Alex introduce Bancroft’s, and hear what makes our school community so special.</p>
+            <a id="cta-home-welcome-read" href="about-welcome.html" class="${btnSecondary} mt-6">Read the Head’s welcome</a>
+          </div>
+        </section>
+
+        <!-- 7. Life at Bancroft's - rotating quotes (auto-advance in the concept; manual dots here). -->
+        <section class="mx-auto max-w-3xl text-center">
+          <h2 class=${h2}>Life at Bancroft’s</h2>
+          <p class="mt-3 text-gray-600">Don’t take our word for it. Hear it from the families who know us best.</p>
+          <figure class="mt-8 min-h-32">
+            <blockquote class="text-xl font-medium text-gray-900 sm:text-2xl xl:text-3xl">&ldquo;${q.text}&rdquo;</blockquote>
+            <figcaption class="mt-3 text-xs font-medium uppercase tracking-wider text-gray-500">${q.who}</figcaption>
+          </figure>
+          <div class="mt-4 flex justify-center gap-1">
+            ${QUOTES.map((_, i) => html`
+              <button type="button" aria-label="Show quote ${i + 1}" aria-current=${this.activeQuote === i ? 'true' : 'false'}
+                @click=${() => { this.activeQuote = i }}
+                class="flex h-11 w-11 items-center justify-center rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-900">
+                <span class="h-2.5 w-2.5 rounded-full ${this.activeQuote === i ? 'bg-gray-900' : 'bg-gray-300'}"></span>
+              </button>`)}
+          </div>
+          <a id="cta-home-school-life-promo" href="school-life.html" class="${btnPrimary} mt-4">Go to Parents &amp; Community</a>
+        </section>
+
+        <!-- 8. Illustration -->
+        ${this.illustration('left')}
+
+        <!-- 9. Latest news - intro column, then two article cards. -->
+        <section class="grid gap-8 md:grid-cols-12">
+          <div class="md:col-span-4">
+            <span aria-hidden="true" class="block h-px w-full bg-gray-300"></span>
+            <h2 class="${h2} mt-6">Latest news</h2>
+            <p class="mt-3 text-gray-600">There’s always a lot going on here at Bancroft’s. From exciting plays to thrilling sports matches.</p>
+            <a id="cta-home-news-all" href="news.html" class="${btnSecondary} mt-6">See all news</a>
+          </div>
+          ${[
+            { id: 'cta-home-news-article', href: 'news-article-a.html', meta: '4th November 2026 / Whole school', title: 'Runner-Up in Cambridge Essay Competition', img: 'Pupil holding a competition certificate' },
+            { id: 'cta-home-news-article-2', href: 'news-article-b.html', meta: '14th October 2026 / Whole school', title: 'Success in the Martha Mills Young Writers’ Prize', img: 'Pupils at a writing prize event' },
+          ].map((n) => html`
+            <article class="md:col-span-4">
+              <a id=${n.id} href=${n.href} class="group block focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-2">
+                ${mediaPlaceholder(n.img, 'aspect-[4/3]')}
+                <p class="mt-4 text-xs font-medium uppercase tracking-wider text-gray-500">${n.meta}</p>
+                <h3 class="mt-2 text-lg font-semibold text-gray-900 group-hover:underline">${n.title}</h3>
+              </a>
+            </article>`)}
+        </section>
+
+        <!-- 10. Visit promo - full-width image with the invitation centred over it. -->
+        <section id="visit" class="relative overflow-hidden rounded-lg">
+          ${mediaPlaceholder('The quad, illustrated', 'aspect-[4/5] sm:aspect-[21/9]', '', 'rounded-lg')}
+          <div class="absolute inset-0 flex items-center justify-center p-6">
+            <div class="max-w-xl rounded-lg bg-white/90 p-6 text-center sm:p-10">
+              <h2 class=${h2}>See Bancroft’s for yourself</h2>
+              <p class="mt-3 text-gray-600">The best way to know if Bancroft’s is right for your child is to visit. Meet our pupils and staff, explore the grounds and feel the community first-hand.</p>
+              <a id="cta-home-visit" href="book-a-visit.html" class="${btnPrimary} mt-6">Book a visit</a>
+            </div>
+          </div>
+        </section>
+
       </div>`
   }
 }
