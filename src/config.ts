@@ -248,73 +248,75 @@ export const pages: Record<string, Page> = {
   // --- Homepage ---------------------------------------------------------
 
   homepage: {
+    // Built from the standard component kit, like every other page. Section order and
+    // example copy come from the homepage concept; layout and styling deliberately don't.
     hero: {
       component: 'wf-homepage-hero',
       props: {
-        heading: 'An academic education, with room to grow',
-        body: 'Bancroft’s is a co-educational day school for ages 7 to 18 on the edge of Epping Forest, minutes from the Central Line.',
-        ctaLabel: 'Why Bancroft’s', ctaHref: 'admissions.html', ctaId: 'cta-homepage-hero',
+        heading: 'A London school where children grow',
+        body: 'Academic strength, warmth and community since 1737.',
+        ctaLabel: 'Book a visit', ctaHref: 'book-a-visit.html', ctaId: 'cta-homepage-hero',
       },
     },
     blocks: [
       {
-        component: 'wf-text',
-        props: { align: 'center', body: ['From Prep through to Sixth Form, Bancroft’s combines academic ambition with genuine warmth. Choose the stage you’re interested in to find out more.'] },
-      },
-      {
         component: 'wf-cards', props: {
-          heading: 'Explore Bancroft’s by stage', cols: 3,
+          heading: 'Where will your journey begin?', cols: 3,
           items: [
-            { id: 'cta-home-prep', href: 'prep.html', heading: '7+ Prep', description: 'The first steps into Bancroft’s, for ages 7 to 11.', imageLabel: 'Prep pupils in the classroom', linkText: 'Explore 7+ Prep' },
-            { id: 'cta-home-senior', href: 'senior.html', heading: '11+ Senior', description: 'Academic breadth and pastoral care for ages 11 to 16.', imageLabel: 'Senior pupils in the quad', linkText: 'Explore 11+ Senior' },
-            { id: 'cta-home-sixth-form', href: 'sixth-form.html', heading: '16+ Sixth Form', description: 'Independence and ambition for the final two years.', imageLabel: 'Sixth Form pupils studying', linkText: 'Explore 16+ Sixth Form' },
-          ],
-        },
-      },
-      {
-        component: 'wf-statistics', props: {
-          heading: 'Bancroft’s in numbers',
-          items: [
-            { value: '7-18', label: 'Ages taught, one through-school' },
-            { value: '2025', label: 'ISI Inspection year' },
-            { value: '10-15%', label: 'Academic scholarship value' },
-            { value: '2', label: 'Prep schools in our Family of Schools' },
+            { id: 'cta-home-prep', href: 'prep.html', heading: '7+ Prep', description: 'Ages 7 to 11.', imageLabel: 'Prep pupils', linkText: 'Explore 7+ Prep' },
+            { id: 'cta-home-senior', href: 'senior.html', heading: '11+ Senior', description: 'Ages 11 to 16.', imageLabel: 'Senior pupils', linkText: 'Explore 11+ Senior' },
+            { id: 'cta-home-sixth-form', href: 'sixth-form.html', heading: '16+ Sixth Form', description: 'The final two years.', imageLabel: 'Sixth Form pupils', linkText: 'Explore 16+ Sixth Form' },
           ],
         },
       },
       {
         component: 'wf-text-media', props: {
-          heading: 'A welcome from our Head', body: ['Read why our Head believes Bancroft’s offers a genuinely complete school experience, academically and beyond.'],
-          side: 'right', ctaLabel: 'Read the Head’s welcome', ctaHref: 'about-welcome.html', ctaId: 'cta-home-welcome-promo', mediaLabel: 'The Head of Bancroft’s',
+          heading: '', body: ['An independent, co-educational day school for ages 7 to 18 in Woodford Green, North East London. On the edge of Epping Forest, within easy reach of the City, Bancroft’s combines academic ambition with a genuinely warm community.'],
+          side: 'right', mediaLabel: 'A teacher during a house performing arts competition',
+          ctaLabel: 'Getting to Bancroft’s', ctaHref: 'getting-to-bancrofts.html', ctaId: 'cta-home-getting-here',
+        },
+      },
+      {
+        component: 'wf-promo', props: {
+          heading: 'Results that speak for themselves', body: 'Year after year, 85% of our leavers win places at top-25% universities.',
+          ctaLabel: 'Our academic results', ctaHref: 'results-destinations.html', ctaId: 'cta-home-academic-promo',
+          secondaryLabel: 'Awards & recognition', secondaryHref: 'about-awards-recognition.html', secondaryId: 'cta-home-rankings-promo',
+          mediaLabel: 'Pupils celebrating results',
         },
       },
       {
         component: 'wf-text-media', props: {
-          heading: 'An academic education that opens doors', body: ['85% of our leavers go on to top-25% universities. Every Sixth Former studies maths, not because it’s compulsory, but because that’s what Bancroft’s produces.'],
-          side: 'left', ctaLabel: 'Explore our academic results', ctaHref: 'results-destinations.html', ctaId: 'cta-home-academic-promo', mediaLabel: 'Pupils reviewing GCSE results',
+          heading: 'A welcome from our Head', body: ['Watch Alex introduce Bancroft’s, and hear what makes our school community so special.'],
+          side: 'left', mediaLabel: 'Video: Alex, Head of Bancroft’s, in the quad',
+          ctaLabel: 'Read the Head’s welcome', ctaHref: 'about-welcome.html', ctaId: 'cta-home-welcome-read',
         },
       },
       {
-        component: 'wf-logos', props: {
-          heading: 'Recognised for our pastoral care and teaching',
-          names: ['Independent Schools of the Year Finalist 2025', 'Pastoral Care Award Winner 2025', 'Innovation in Education Winner 2025', 'ISI Inspection 2025', 'The Drapers’ Company'],
-          ctaLabel: 'See our awards and recognition', ctaHref: 'about-awards-recognition.html',
+        component: 'wf-text',
+        props: { heading: 'Life at Bancroft’s', align: 'center', body: ['Don’t take our word for it. Hear it from the families who know us best.'] },
+      },
+      {
+        component: 'wf-quote', props: {
+          items: [
+            { quote: 'Within a term, she wasn’t just settled. She’d found her people.', attribution: 'Year 7 parent' },
+            { quote: 'Wireframe note: second family quote to be supplied by the school.', attribution: 'Parent' },
+            { quote: 'Wireframe note: third family quote to be supplied by the school.', attribution: 'Parent' },
+          ],
         },
       },
       {
         component: 'wf-cards', props: {
           heading: 'Latest news', cols: 3,
           items: [
-            { id: 'cta-home-news-article', href: 'news-article-a.html', category: 'Academic', heading: 'Bancroft’s pupils celebrate outstanding GCSE results', description: 'Another year of strong outcomes across the Senior School, with many pupils exceeding expectations.', imageLabel: 'Pupils celebrating results day', linkText: 'Read the story' },
-            { href: 'news-article-b.html', category: 'Community', heading: 'Bancroft’s Family of Schools welcomes two new Prep partners', description: 'What the new partnership means for families joining at 7+.', imageLabel: 'Prep pupils on a school trip', linkText: 'Read the story' },
-            { href: 'news-article-c.html', category: 'Sport', heading: 'First XV named London Schools champions', description: 'A landmark season for rugby, capping a strong year across our sports programme.', imageLabel: 'First XV rugby team', linkText: 'Read the story' },
+            { id: 'cta-home-news-article', href: 'news-article-a.html', category: '4 November 2026 · Whole school', heading: 'Runner-Up in Cambridge Essay Competition', imageLabel: 'Pupil with a competition certificate', linkText: 'Read the story' },
+            { href: 'news-article-b.html', category: '14 October 2026 · Whole school', heading: 'Success in the Martha Mills Young Writers’ Prize', imageLabel: 'Pupils at a writing prize event', linkText: 'Read the story' },
           ],
         },
       },
       {
         component: 'wf-promo', props: {
-          heading: 'Already part of Bancroft’s?', body: 'Term dates, the weekly menu and everything else current families need is in Parents & Community.',
-          ctaLabel: 'Go to Parents & Community', ctaHref: 'school-life.html', ctaId: 'cta-home-school-life-promo', mediaLabel: 'Pupils in the dining hall',
+          heading: 'See Bancroft’s for yourself', body: 'The best way to know if Bancroft’s is right for your child is to visit. Meet our pupils and staff, explore the grounds and feel the community first-hand.',
+          ctaLabel: 'Book a visit', ctaHref: 'book-a-visit.html', ctaId: 'cta-home-visit', mediaLabel: 'The quad',
         },
       },
     ],
@@ -3563,9 +3565,8 @@ export const flows: Flow[] = [
   },
   {
     name: 'Current family quick task',
-    description: 'Homepage → Parents & Community → Term Dates, with Weekly Menu and Getting to Bancroft’s beside it.',
+    description: 'Parents & Community → Term Dates, with Weekly Menu and Getting to Bancroft’s beside it.',
     steps: [
-      { href: 'index.html', targetId: 'cta-home-school-life-promo', label: 'Homepage', instruction: 'Click “Go to Parents & Community”.' },
       { href: 'school-life.html', targetId: 'cta-schoollife-card-term-dates', label: 'Parents & Community', instruction: 'Click the “Term Dates” card under Explore Parents & Community. Weekly Menu and Getting to Bancroft’s are beside it.' },
     ],
   },
@@ -3614,6 +3615,7 @@ export const flows: Flow[] = [
 export interface ChangelogEntry { date: string; type: 'Added' | 'Changed' | 'Removed' | 'Fixed'; text: string }
 
 export const changelog: ChangelogEntry[] = [
+  { date: '2026-11-30', type: 'Changed', text: 'Homepage now built from the standard component kit like every other page, replacing the bespoke scrolling storyboard. Components, in order, with example copy from the homepage concept: homepage hero, stage cards (7+ / 11+ / 16+), text + media intro, results promo, Head\'s welcome text + media, Life at Bancroft\'s text + quote carousel, Latest news cards, visit promo. No concept layout or styling. "Go to Parents & Community" and "See all news" buttons dropped (no slot in these components); the current-family walkthrough now starts on Parents & Community.' },
   { date: '2026-11-30', type: 'Changed', text: 'Homepage rebuilt to match the homepage concept\'s layout and component order. The scrolling hero is now a single beat: "A London school where children grow" scrolls through to "Where will your journey begin?" and the 7+ / 11+ / 16+ entry buttons. Below it, in normal page flow: intro paragraph with a Getting to Bancroft\'s link, a media pair, Results that speak for themselves, a decorative illustration, the Head\'s welcome (video left, copy right), Life at Bancroft\'s quotes, a second illustration, Latest news (two article cards) and a "See Bancroft\'s for yourself" visit promo. The Archway, Quad, Old Tree and Cloister beats and their quick-jump rail are gone. Footer unchanged for now.' },
   { date: '2026-11-24', type: 'Changed', text: 'The "School Life" section is now "Parents & Community" throughout (main menu, overview page heading and title, breadcrumbs and eyebrows on every child page, homepage "Go to" button, sitemap and user-flow labels). Its Community & Partnerships child page keeps that name so the section and page don\'t share one. The "Parents" quick link in the header is now "Parent Hub" so it doesn\'t read as a duplicate (client request). Page addresses unchanged.' },
   { date: '2026-11-16', type: 'Added', text: 'New "Clubs" page under Beyond the Classroom for Prep, Senior and Sixth Form (client request, via Figma comments) - a flavour of club categories rather than a fixed list, since the real roster changes every term. Added alongside Sport/Music/Drama in each hub\'s card grid and (for Senior/Sixth Form) their cross-link button rows.' },
